@@ -1,0 +1,33 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+:root { color-scheme: light; background: #fcfaff; }
+html, body, #root { min-height: 100%; }
+body { margin: 0; font-family: Nunito, system-ui, sans-serif; background: #fcfaff; color: #302746; -webkit-tap-highlight-color: transparent; }
+button, input, textarea, select { font: inherit; }
+button { touch-action: manipulation; }
+/* Study Bloom lavender theme layered over the original ICANQuest layout */
+.bg-emerald-600 { background-color: #8b5cf6 !important; }
+.bg-emerald-500 { background-color: #a78bfa !important; }
+.bg-emerald-500\/10 { background-color: #f3e8ff !important; }
+.bg-emerald-500\/15 { background-color: #f3e8ff !important; }
+.text-emerald-600, .text-emerald-700 { color: #7c3aed !important; }
+.text-emerald-800 { color: #5b21b6 !important; }
+.border-emerald-600, .border-emerald-500 { border-color: #a78bfa !important; }
+.border-emerald-500\/30 { border-color: #ddd6fe !important; }
+.dark .text-emerald-300, .dark .text-emerald-400 { color: #c4b5fd !important; }
+.dark .bg-emerald-600 { background-color: #7c3aed !important; }
+.dark .bg-emerald-500\/10, .dark .bg-emerald-500\/15 { background-color: rgba(139,92,246,.16) !important; }
+.dark .border-emerald-600, .dark .border-emerald-500 { border-color: #8b5cf6 !important; }
+.bg-slate-50 { background-color: #faf7ff !important; }
+.bg-slate-100 { background-color: #f3edff !important; }
+.border-slate-200 { border-color: #e9defb !important; }
+.text-slate-900 { color: #302746 !important; }
+.dark body { background: #171326; color: #f4efff; }
+.dark .bg-slate-900 { background-color: #211a35 !important; }
+.dark .bg-slate-800 { background-color: #2b2342 !important; }
+.dark .border-slate-800, .dark .border-slate-700 { border-color: #40345e !important; }
+.dark .text-slate-900, .dark .text-slate-200 { color: #f4efff !important; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
