@@ -7,6 +7,10 @@ html, body, #root { min-height: 100%; }
 body { margin: 0; font-family: Nunito, system-ui, sans-serif; background: #fcfaff; color: #302746; -webkit-tap-highlight-color: transparent; }
 button, input, textarea, select { font: inherit; }
 button { touch-action: manipulation; }
+/* Keep typed text readable in the pale Study Bloom form fields, including dark mode. */
+input:not([type="file"]), textarea, select { color: #302746 !important; caret-color: #7c3aed; }
+input::placeholder, textarea::placeholder { color: #8b8498 !important; opacity: 1; }
+select option { color: #302746; background: #ffffff; }
 /* Study Bloom lavender theme layered over the original ICANQuest layout */
 .bg-emerald-600 { background-color: #8b5cf6 !important; }
 .bg-emerald-500 { background-color: #a78bfa !important; }
