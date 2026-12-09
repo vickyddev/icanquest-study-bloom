@@ -1,4 +1,5 @@
 // Netlify serverless function: keeps the Gemini API key on the server.
+// This commit also triggers a fresh production deploy after environment changes.
 export default async (request) => {
   if (request.method !== "POST") {
     return new Response(JSON.stringify({ error: "Method not allowed." }), {
