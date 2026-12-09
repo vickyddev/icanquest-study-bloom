@@ -1240,6 +1240,10 @@ export default function App() {
 function LessonRunner({ lesson, onRecordAnswer, onComplete, onExit }) {
   const steps = useMemo(() => {
     const list = [];
+    // Present teaching notes before asking the learner to practise.
+    (lesson.tips || []).forEach((tip, index) => {
+      list.push({ kind: 'lesson', data: tip, lessonIndex: index });
+    });
     (lesson.tileBuilders || []).forEach((tb) => {
       const bank = [...tb.answers, ...(tb.distractors || [])].sort(() => Math.random() - 0.5);
       list.push({ kind: 'tile', data: tb, shuffledBank: bank });
@@ -1263,14 +1267,10 @@ function LessonRunner({ lesson, onRecordAnswer, onComplete, onExit }) {
     return (
       <div className="min-h-screen bg-[#FAF9F6] dark:bg-slate-950 text-slate-900 dark:text-white flex items-center justify-center p-4">
         <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-8 max-w-md w-full text-center space-y-4">
-          <Trophy className="w-12 h-12 text-amber-500 mx-auto" />
-          <h2 className="text-2xl font-extrabold">Lesson Complete!</h2>
-          <button
-            onClick={() => onComplete(lesson.xpReward)}
-            className="w-full py-3 rounded-xl bg-emerald-600 text-white font-bold cursor-pointer"
-          >
-            Claim +{lesson.xpReward} XP
-          </button>
+          <BookOpen className="w-12 h-12 text-violet-500 mx-auto" />
+          <h2 className="text-2xl font-extrabold">No lesson content yet</h2>
+          <p className="text-sm text-slate-600 dark:text-slate-300">This lesson has no notes or practice questions to display. Open Concept Notes or create the lesson again with study material.</p>
+          <button onClick={onExit} className="w-full py-3 rounded-xl bg-violet-600 text-white font-bold cursor-pointer">Back to Lessons</button>
         </div>
       </div>
     );
@@ -1344,12 +1344,30 @@ function LessonRunner({ lesson, onRecordAnswer, onComplete, onExit }) {
       {/* Main Question Area */}
       <div className="flex-1 max-w-2xl w-full mx-auto px-4 py-6 flex flex-col justify-center">
         <span className="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-2">
-          {currentStep.kind === 'tile'
-            ? 'Tile Builder'
-            : currentStep.kind === 'trap'
-            ? 'Spot the Examiner Trap'
-            : 'ICAN Objective Question'}
+          {currentStep.kind === 'lesson' ? 'Lesson Notes • Section ' + (currentStep.lessonIndex + 1) : currentStep.kind === 'tile' ? 'Tile Builder' : currentStep.kind === 'trap' ? 'Spot the Examiner Trap' : 'ICAN Objective Question'}
         </span>
+
+        {currentStep.kind === 'lesson' && (
+          <div className="bg-white dark:bg-slate-900 border border-violet-200 dark:border-violet-800 rounded-3xl p-6 space-y-4 shadow-sm">
+            <div>
+              <h2 className="text-xl font-extrabold text-slate-900 dark:text-white">{currentStep.data.heading}</h2>
+              <p className="text-sm text-slate-700 dark:text-slate-200 leading-relaxed mt-2">{currentStep.data.body}</p>
+            </div>
+            {currentStep.data.bullets?.length > 0 && (
+              <ul className="space-y-3">
+                {currentStep.data.bullets.map((bullet, index) => (
+                  <li key={index} className="flex gap-3 text-sm text-slate-700 dark:text-slate-200 leading-relaxed"><span className="text-violet-600 dark:text-violet-300 font-black">•</span><span>{bullet}</span></li>
+                ))}
+              </ul>
+            )}
+            {currentStep.data.trap && (
+              <div className="rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 p-4">
+                <div className="text-xs font-extrabold text-amber-800 dark:text-amber-200 mb-1">EXAMINER TIP</div>
+                <p className="text-sm text-amber-900 dark:text-amber-100 leading-relaxed">{currentStep.data.trap}</p>
+              </div>
+            )}
+          </div>
+        )}
 
         {/* TILE BUILDER */}
         {currentStep.kind === 'tile' && (
@@ -1503,18 +1521,17 @@ function LessonRunner({ lesson, onRecordAnswer, onComplete, onExit }) {
         }`}
       >
         <div className="max-w-2xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-          {status === 'idle' ? (
+          {currentStep.kind === 'lesson' ? (
             <>
-              <span className="text-xs font-semibold text-slate-400">
-                Question {stepIdx + 1} of {steps.length}
-              </span>
-              <button
-                disabled={!canCheck}
-                onClick={handleCheck}
-                className="w-full sm:w-auto px-7 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 disabled:opacity-40 text-white font-bold text-sm transition cursor-pointer"
-              >
-                Check Answer
+              <span className="text-xs font-semibold text-slate-500 dark:text-slate-300">Read this section, then continue • {stepIdx + 1} of {steps.length}</span>
+              <button onClick={handleNext} className="w-full sm:w-auto px-7 py-3 rounded-xl bg-violet-600 hover:bg-violet-500 text-white font-bold text-sm transition cursor-pointer">
+                {stepIdx + 1 >= steps.length ? 'Start Practice' : 'Continue'} <ArrowRight className="w-4 h-4 inline" />
               </button>
+            </>
+          ) : status === 'idle' ? (
+            <>
+              <span className="text-xs font-semibold text-slate-400">Question {Math.max(1, stepIdx + 1 - (lesson.tips || []).length)} of {Math.max(1, steps.length - (lesson.tips || []).length)}</span>
+              <button disabled={!canCheck} onClick={handleCheck} className="w-full sm:w-auto px-7 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 disabled:opacity-40 text-white font-bold text-sm transition cursor-pointer">Check Answer</button>
             </>
           ) : (
             <>
@@ -2212,7 +2229,7 @@ function MatchMadnessGame({ pairsPool, timed, onExit, onComplete }) {
                     ? wrongFlash
                       ? 'bg-rose-600 text-white border-rose-600'
                       : 'bg-sky-600 text-white border-sky-600'
-                    : 'bg-slate-50 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700 hover:border-sky-500'
+                    : 'bg-slate-50 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 hover:border-sky-500'
                 }`}
               >
                 {item.left}
