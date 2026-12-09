@@ -1139,6 +1139,12 @@ export default function App() {
               </div>
 
               <div className="p-6 overflow-y-auto space-y-5">
+                {(!activeTipLesson.tips || activeTipLesson.tips.length === 0) && (
+                  <div className="rounded-2xl border border-amber-200 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/30 p-5 text-sm text-amber-900 dark:text-amber-100">
+                    <strong>Concept notes are missing for this lesson.</strong>
+                    <p className="mt-1">This lesson did not receive teaching notes. Please generate it again from your study material.</p>
+                  </div>
+                )}
                 {(activeTipLesson.tips || []).map((tip, idx) => {
                   const audioId = `${activeTipLesson.id}-tip-${idx}`;
                   const fullReadText = `${tip.heading}. ${tip.body}. ${(tip.bullets || []).join('. ')}. ${tip.trap || ''}`;
@@ -1678,7 +1684,7 @@ Acceptance must be unconditional and communicated to the offeror. Silence cannot
 
     const systemPrompt = `You are an expert Nigerian ICAN Foundation tutor. Convert the user's raw study notes or past questions into a clean, structured Duolingo + LingoDeer style lesson for ${paperName}. Highlight exact Nigerian statutes, cases, dates, accounting concepts, and ICAN examiner traps.`;
 
-    const userPrompt = `Convert this material into a complete lesson titled "${finalTitle}" under "${finalUnit}".
+    const userPrompt = `Convert this material into a complete lesson titled "${finalTitle}" under "${finalUnit}". Do not return empty arrays. Create at least 2 detailed teaching-note sections in tips, at least 4 useful flashcards, at least 4 matching pairs, and at least 4 practice questions. Include clear explanations and base every item on the supplied material. If the notes are short, create fewer items only when necessary, but always provide at least one teaching-note section and one practice question.
 
 MATERIAL:
 ${rawMaterial.slice(0, 12000)}`;
