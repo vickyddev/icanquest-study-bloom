@@ -2254,7 +2254,7 @@ function MatchMadnessGame({ pairsPool, timed, onExit, onComplete }) {
                     ? wrongFlash
                       ? 'bg-rose-600 text-white border-rose-600'
                       : 'bg-sky-600 text-white border-sky-600'
-                    : 'bg-slate-50 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700 hover:border-sky-500'
+                    : 'bg-slate-50 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 hover:border-sky-500'
                 }`}
               >
                 {item.right}
@@ -2278,7 +2278,16 @@ function SpotTheTrapGame({ questionsPool, onRecordMiss, onExit, onComplete }) {
   const [score, setScore] = useState(0);
 
   const q = deck[idx];
-  if (!q) return null;
+  if (!q) {
+    return (
+      <div className="max-w-2xl mx-auto bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-8 text-center space-y-4">
+        <AlertTriangle className="w-10 h-10 text-amber-500 mx-auto" />
+        <h3 className="text-xl font-extrabold text-slate-900 dark:text-white">No trap questions available</h3>
+        <p className="text-sm text-slate-600 dark:text-slate-300">Add or select a subject with examiner-trap questions, then try this challenge again.</p>
+        <button onClick={onExit} className="px-5 py-2.5 rounded-xl bg-violet-600 text-white font-bold">Back to Games</button>
+      </div>
+    );
+  }
 
   const isCorrect = choice === q.isTrap;
 
@@ -2313,7 +2322,7 @@ function SpotTheTrapGame({ questionsPool, onRecordMiss, onExit, onComplete }) {
       </div>
 
       <div className="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
-        <p className="text-base sm:text-lg font-bold leading-relaxed">“{q.statement}”</p>
+        <p className="text-base sm:text-lg font-bold leading-relaxed text-slate-900 dark:text-slate-100">“{q.statement}”</p>
       </div>
 
       <div className="grid grid-cols-2 gap-3">
@@ -2323,7 +2332,7 @@ function SpotTheTrapGame({ questionsPool, onRecordMiss, onExit, onComplete }) {
           className={`p-4 rounded-2xl border font-bold text-sm flex items-center justify-center gap-2 cursor-pointer ${
             choice === false
               ? 'bg-emerald-600 text-white border-emerald-600'
-              : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700'
+              : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100'
           }`}
         >
           <ShieldCheck className="w-4 h-4" /> Solid Rule
@@ -2334,7 +2343,7 @@ function SpotTheTrapGame({ questionsPool, onRecordMiss, onExit, onComplete }) {
           className={`p-4 rounded-2xl border font-bold text-sm flex items-center justify-center gap-2 cursor-pointer ${
             choice === true
               ? 'bg-amber-600 text-white border-amber-600'
-              : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700'
+              : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100'
           }`}
         >
           <AlertTriangle className="w-4 h-4" /> Examiner Trap
