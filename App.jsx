@@ -977,7 +977,7 @@ export default function App() {
                       <div className="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row gap-2.5">
                         <button
                           onClick={() => setActiveTipLesson(lesson)}
-                          className="flex-1 py-2.5 px-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition cursor-pointer"
+                          className="flex-1 py-3 px-4 rounded-xl border border-violet-500 bg-violet-700 hover:bg-violet-800 text-white font-extrabold text-sm sm:text-base flex items-center justify-center gap-2 transition cursor-pointer shadow-sm"
                         >
                           <Lightbulb className="w-4 h-4 text-amber-500" />
                           Concept Notes
@@ -1348,28 +1348,28 @@ function LessonRunner({ lesson, onRecordAnswer, onComplete, onExit }) {
       </div>
 
       {/* Main Question Area */}
-      <div className="flex-1 max-w-2xl w-full mx-auto px-4 py-6 flex flex-col justify-center">
+      <div className="w-full max-w-2xl mx-auto px-4 pt-4 pb-8 flex flex-col justify-start">
         <span className="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-2">
           {currentStep.kind === 'lesson' ? 'Lesson Notes • Section ' + (currentStep.lessonIndex + 1) : currentStep.kind === 'tile' ? 'Tile Builder' : currentStep.kind === 'trap' ? 'Spot the Examiner Trap' : 'ICAN Objective Question'}
         </span>
 
         {currentStep.kind === 'lesson' && (
-          <div className="bg-white dark:bg-slate-900 border border-violet-200 dark:border-violet-800 rounded-3xl p-6 space-y-4 shadow-sm">
+          <div className="bg-violet-50 dark:bg-[#211a35] border-2 border-violet-300 dark:border-violet-700 rounded-3xl p-6 space-y-4 shadow-sm">
             <div>
-              <h2 className="text-xl font-extrabold text-slate-900 dark:text-white">{currentStep.data.heading}</h2>
-              <p className="text-sm text-slate-700 dark:text-slate-200 leading-relaxed mt-2">{currentStep.data.body}</p>
+              <h2 className="text-xl sm:text-2xl font-extrabold text-[#24143d] dark:text-white">{currentStep.data.heading}</h2>
+              <p className="text-base text-[#302746] dark:text-[#f4efff] leading-7 mt-3">{currentStep.data.body}</p>
             </div>
             {currentStep.data.bullets?.length > 0 && (
               <ul className="space-y-3">
                 {currentStep.data.bullets.map((bullet, index) => (
-                  <li key={index} className="flex gap-3 text-sm text-slate-700 dark:text-slate-200 leading-relaxed"><span className="text-violet-600 dark:text-violet-300 font-black">•</span><span>{bullet}</span></li>
+                  <li key={index} className="flex gap-3 text-base text-[#302746] dark:text-[#f4efff] leading-7"><span className="text-violet-600 dark:text-violet-300 font-black">•</span><span>{bullet}</span></li>
                 ))}
               </ul>
             )}
             {currentStep.data.trap && (
-              <div className="rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 p-4">
+              <div className="rounded-2xl bg-amber-100 dark:bg-[#3b2a12] border-2 border-amber-300 dark:border-amber-700 p-4">
                 <div className="text-xs font-extrabold text-amber-800 dark:text-amber-200 mb-1">EXAMINER TIP</div>
-                <p className="text-sm text-amber-900 dark:text-amber-100 leading-relaxed">{currentStep.data.trap}</p>
+                <p className="text-base font-semibold text-[#512b08] dark:text-[#fff1d6] leading-7">{currentStep.data.trap}</p>
               </div>
             )}
           </div>
